@@ -1,0 +1,29 @@
+[versions]
+springdoc = "3.1.0"
+hypersistence = "3.15.4"
+ucloud-usms = "1.2.74-release"
+wx-java = "4.8.0"
+jts = "1.20.0"
+jackson-jts = "3.0.1"
+spring-boot = "4.1.0"
+kotlin = "2.3.21"
+dependency-management = "1.1.7"
+aws-sdk = "2.50.2"
+
+[libraries]
+springdoc-openapi-starter-webmvc-api = { module = "org.springdoc:springdoc-openapi-starter-webmvc-api", version.ref = "springdoc" }
+hypersistence-utils-hibernate73 = { module = "io.hypersistence:hypersistence-utils-hibernate-73", version.ref = "hypersistence" }
+ucloud-usms = { module = "cn.ucloud:ucloud-sdk-java-usms", version.ref = "ucloud-usms" }
+wx-java-miniapp-multi-starter = { module = "com.github.binarywang:wx-java-miniapp-multi-spring-boot-starter", version.ref = "wx-java" }
+wx-java-mp-starter = { module = "com.github.binarywang:wx-java-mp-spring-boot-starter", version.ref = "wx-java" }
+jts-core = { module = "org.locationtech.jts:jts-core", version.ref = "jts" }
+jackson-datatype-jts = { module = "org.n52.jackson:jackson-datatype-jts", version.ref = "jackson-jts" }
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+aws-sdk-bom = { module = "software.amazon.awssdk:bom", version.ref = "aws-sdk" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+kotlin-jpa = { id = "org.jetbrains.kotlin.plugin.jpa", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+dependency-management = { id = "io.spring.dependency-management", version.ref = "dependency-management" }
