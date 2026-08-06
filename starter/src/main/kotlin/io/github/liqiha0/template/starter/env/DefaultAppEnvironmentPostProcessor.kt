@@ -18,6 +18,9 @@ class DefaultAppEnvironmentPostProcessor : EnvironmentPostProcessor {
             "spring.flyway.baseline-on-migrate" to "true",
             "spring.flyway.baseline-version" to "0",
 
+            "spring.jpa.properties.hibernate.type.json_format_mapper" to "jackson3",
+            "spring.jpa.hibernate.naming.physical-strategy" to "io.hypersistence.utils.hibernate.naming.CamelCaseToSnakeCaseNamingStrategy",
+
             "springdoc.use-fqn" to "true"
         )
 

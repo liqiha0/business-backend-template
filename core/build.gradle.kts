@@ -15,7 +15,6 @@ dependencies {
     implementation("org.flywaydb:flyway-database-postgresql")
     implementation("tools.jackson.module:jackson-module-kotlin")
 
-    implementation(libs.hypersistence.utils.hibernate73)
     implementation(libs.springdoc.openapi.starter.webmvc.api)
 
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")

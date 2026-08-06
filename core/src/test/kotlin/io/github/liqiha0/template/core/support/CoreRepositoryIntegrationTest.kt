@@ -16,6 +16,8 @@ import org.springframework.transaction.annotation.Transactional
     properties = [
         "spring.flyway.baseline-on-migrate=true",
         "spring.flyway.baseline-version=0",
+        "spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl",
+        "spring.jpa.properties.hibernate.type.json_format_mapper=jackson3",
     ]
 )
 @Transactional

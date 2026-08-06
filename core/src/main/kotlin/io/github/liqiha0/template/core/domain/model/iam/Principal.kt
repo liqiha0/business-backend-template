@@ -1,14 +1,14 @@
 package io.github.liqiha0.template.core.domain.model.iam
 
 import io.github.liqiha0.template.core.domain.shared.AuditableAggregateRoot
-import io.hypersistence.utils.hibernate.type.json.JsonType
 import jakarta.persistence.*
-import org.hibernate.annotations.Type
+import org.hibernate.annotations.JdbcTypeCode
+import org.hibernate.type.SqlTypes
 import java.util.*
 
 @Entity
 open class Principal(
-    @Type(JsonType::class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb", nullable = false)
     var roleIds: Set<UUID> = emptySet(),
     identities: Set<Identity>,

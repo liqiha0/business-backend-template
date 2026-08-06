@@ -3,13 +3,13 @@ package io.github.liqiha0.template.core.domain.model.config
 import tools.jackson.databind.JsonNode
 import io.github.liqiha0.template.core.domain.config.ConfigurationKey
 import io.github.liqiha0.template.core.domain.shared.AuditableAggregateRoot
-import io.hypersistence.utils.hibernate.type.json.JsonType
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.persistence.Column
 import jakarta.persistence.Embeddable
 import jakarta.persistence.EmbeddedId
 import jakarta.persistence.Entity
-import org.hibernate.annotations.Type
+import org.hibernate.annotations.JdbcTypeCode
+import org.hibernate.type.SqlTypes
 import java.io.Serializable
 
 @Schema(description = "系统配置")
@@ -19,7 +19,7 @@ class SystemConfiguration(
     val id: SystemConfigurationId,
 
     @Schema(description = "配置值")
-    @Type(JsonType::class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb", nullable = false)
     var value: JsonNode
 ) : AuditableAggregateRoot<SystemConfiguration>() {
