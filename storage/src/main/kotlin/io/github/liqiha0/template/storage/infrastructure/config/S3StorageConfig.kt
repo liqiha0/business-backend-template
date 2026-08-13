@@ -17,6 +17,8 @@ import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider
 import software.amazon.awssdk.auth.credentials.AwsSessionCredentials
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider
+import software.amazon.awssdk.core.checksums.RequestChecksumCalculation
+import software.amazon.awssdk.core.checksums.ResponseChecksumValidation
 import software.amazon.awssdk.regions.Region
 import software.amazon.awssdk.services.s3.S3Configuration
 import software.amazon.awssdk.services.s3.S3Client
@@ -56,6 +58,8 @@ class S3StorageConfig {
         val builder = S3Client.builder()
             .region(Region.of(properties.region))
             .credentialsProvider(credentialsProvider)
+            .requestChecksumCalculation(RequestChecksumCalculation.WHEN_REQUIRED)
+            .responseChecksumValidation(ResponseChecksumValidation.WHEN_REQUIRED)
 
         if (properties.pathStyleAccess) {
             builder.serviceConfiguration(
