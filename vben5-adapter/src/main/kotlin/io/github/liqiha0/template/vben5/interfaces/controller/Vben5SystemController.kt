@@ -43,7 +43,7 @@ open class Vben5SystemController(
         return vben5Success(
             mapOf(
                 "roles" to roles,
-                "id" to token.principalId.toString(),
+                "userId" to token.principalId.toString(),
                 "username" to username,
                 "accessToken" to token.accessToken,
                 "realName" to username
@@ -64,7 +64,7 @@ open class Vben5SystemController(
             val id = superuserProperties.principalId.toString()
             val username = superuserProperties.username
             return mapOf(
-                "id" to id,
+                "userId" to id,
                 "username" to username,
                 "realName" to username,
                 "roles" to roles
@@ -74,7 +74,7 @@ open class Vben5SystemController(
         val account = this.principalRepository.findById(principal.principalId).orElseThrow()
         val credential = account.getIdentity<UsernameIdentity>()
         return mapOf(
-            "id" to account.id.toString(),
+            "userId" to account.id.toString(),
             "username" to (credential?.username ?: "未知"),
             "realName" to (credential?.username ?: "未知"),
             "roles" to this.rbacService.getAuthoritiesOfAccount(account.id).map(Authority::key)
